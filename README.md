@@ -1,11 +1,29 @@
-# PDF Studio 11
+<p align="center">
+  <img src="images/pdfcompressoricon.png" alt="PDF Studio 11 icon" width="160">
+</p>
 
-A Windows 11 desktop application for reordering, rotating and compressing PDF
-files — built with a Fluent-styled interface (Mica-like window, Segoe UI,
-accent blue, light/dark themes) and packaged as a self-contained `.exe`.
+<h1 align="center">PDF Studio 11</h1>
+
+<p align="center">
+  A Windows 11 desktop application for reordering, rotating and compressing PDF
+  files — built with a Fluent-styled interface (Mica-like window, Segoe UI,
+  accent blue, light/dark themes) and packaged as a self-contained <code>.exe</code>.
+</p>
 
 Everything is non-destructive: pages are reordered and rotated in memory, and
 nothing touches your original file until you choose **Save**.
+
+---
+
+## Screenshots
+
+**Home** — dark theme, ready for a file:
+
+![Home screen in dark theme](images/Screenshot1.png)
+
+**Compress** — presets, fine-tune sliders and the before/after size:
+
+![Compress panel with presets and fine-tune sliders](images/Screenshot2.png)
 
 ---
 
@@ -43,7 +61,9 @@ nothing touches your original file until you choose **Save**.
 
 ## Download and install
 
-Grab one of the archives from the **Releases** page of this repository:
+Grab one of the archives from the
+[**Releases**](https://github.com/Chandan221/PDFCompressor/releases) page of this
+repository:
 
 | File | What it is |
 |---|---|
@@ -153,8 +173,8 @@ the correct page count, and `/Rotate` values survive a save.
 ## Getting the source
 
 ```powershell
-git clone https://github.com/<your-account>/PDFCompressorApp.git
-cd PDFCompressorApp
+git clone https://github.com/Chandan221/PDFCompressor.git
+cd PDFCompressor
 ```
 
 The repository contains only source, tests, the build pipeline and the sample
@@ -225,9 +245,13 @@ run.py                       root launcher / PyInstaller entry point
 build.ps1                    release pipeline
 build/
   PDFStudio11.spec           PyInstaller specification
-  make_icon.py               generates assets/app.ico from scratch
+  make_icon.py               builds assets/app.ico from images/pdfcompressoricon.png
   version_info.txt           Windows version resource
-assets/app.ico               generated application icon
+assets/app.ico               application icon (16-256 px, embedded in the .exe)
+images/
+  pdfcompressoricon.png      source artwork for the icon
+  Screenshot1.png            home screen (dark theme)
+  Screenshot2.png            compress panel
 pdfstudio/
   main.py                    QApplication bootstrap, theme, CLI file open
   app.py                     main window: layout, commands, drag & drop, shortcuts

@@ -11,6 +11,7 @@ import os
 import sys
 
 from PySide6.QtCore import QSettings, Qt
+from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication
 
 from . import __app_name__, __org_name__, __version__
@@ -42,6 +43,16 @@ def main(argv: list[str] | None = None) -> int:
     app.setApplicationVersion(__version__)
     app.setOrganizationName(__org_name__)
     app.setDesktopFileName(__app_name__)
+
+    # Window/taskbar icon.  The packaged .exe already embeds assets/app.ico
+    # (see build/PDFStudio11.spec), but a run straight from source has no exe
+    # resource to fall back on, so set it explicitly when the file is there.
+    _ico = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        "assets", "app.ico",
+    )
+    if os.path.isfile(_ico):
+        app.setWindowIcon(QIcon(_ico))
 
     # Generate the few glyph assets the stylesheet needs (checkmark, chevron).
     asset_urls = assets.install_assets()
