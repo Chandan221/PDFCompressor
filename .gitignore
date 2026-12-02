@@ -1,0 +1,41 @@
+# ---------------------------------------------------------------- Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# -------------------------------------------------------- Virtual env
+# Local environment only (745 MB): recreate with
+#   python -m venv .venv
+#   .venv\Scripts\python -m pip install -r requirements.txt
+.venv/
+venv/
+env/
+
+# ------------------------------------------------------- Build outputs
+# Regenerate everything with:  powershell -ExecutionPolicy Bypass -File .\build.ps1 -Clean
+build/work/
+build/*.log
+build/build_log.txt
+dist/
+
+# Shipped binaries (exes/zips) stay on disk as deliverables but are not
+# versioned: they belong in a GitHub Release, not in git history.
+release/
+
+# ------------------------------------------------------------ Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ------------------------------------------------------------- System
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ------------------------------------------------------- Logs / temp
+*.log
+*.tmp

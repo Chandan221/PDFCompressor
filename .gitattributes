@@ -1,0 +1,21 @@
+# Normalize every text file to LF in the repository and on checkout,
+# so Windows and Linux clones diff identically.
+* text=auto
+
+*.py     text eol=lf
+*.md     text eol=lf
+*.txt    text eol=lf
+*.json   text eol=lf
+*.spec   text eol=lf
+
+# PowerShell scripts keep CRLF (Windows PowerShell is picky here).
+*.ps1    text eol=crlf
+
+# Binary assets - never normalized, never diffed.
+*.pdf    binary
+*.ico    binary
+*.png    binary
+*.jpg    binary
+*.zip    binary
+*.exe    binary
+*.dll    binary
